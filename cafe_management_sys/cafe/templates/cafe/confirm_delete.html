@@ -1,0 +1,17 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}{{ title }} | Cafe Management{% endblock %}
+
+{% block content %}
+    <div class="card border-danger">
+        <div class="card-body">
+            <h2 class="h4 text-danger">{{ title }}</h2>
+            <p>Are you sure you want to delete "{{ object }}"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Confirm delete</button>
+                <a class="btn btn-outline-secondary" href="{% url cancel_url %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

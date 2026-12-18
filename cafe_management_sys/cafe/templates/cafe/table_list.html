@@ -1,0 +1,35 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}Tables | Cafe Management{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 class="h3 mb-0">Dining tables</h2>
+        <a class="btn btn-primary" href="{% url 'table_create' %}">Add table</a>
+    </div>
+    {% if tables %}
+        <div class="table-responsive card">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Table</th><th>Capacity</th><th>Availability</th><th>Service status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for table in tables %}
+                    <tr>
+                        <td>Table {{ table.number }}</td>
+                        <td>{{ table.capacity }}</td>
+                        <td><span class="badge {% if table.is_active %}text-bg-success{% else %}text-bg-secondary{% endif %}">{% if table.is_active %}Active{% else %}Disabled{% endif %}</span></td>
+                        <td><span class="badge {% if table.pk in active_table_ids %}text-bg-warning{% else %}text-bg-light{% endif %}">{% if table.pk in active_table_ids %}In service{% else %}Free{% endif %}</span></td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary" href="{% url 'table_edit' table.pk %}">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'table_delete' table.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No tables have been added.</div>
+    {% endif %}
+{% endblock %}

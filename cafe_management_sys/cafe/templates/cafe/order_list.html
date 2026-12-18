@@ -1,0 +1,51 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}Orders | Cafe Management{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 class="h3 mb-0">Orders</h2>
+        <a class="btn btn-primary" href="{% url 'order_create' %}">Create order</a>
+    </div>
+    <form method="get" class="card card-body mb-4">
+        <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+        <label class="form-label" for="status">Filter by status</label>
+        <select class="form-select" id="status" name="status">
+            <option value="">All statuses</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        </div>
+        <div class="col-md-6 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Filter</button>
+        <a class="btn btn-outline-secondary" href="{% url 'order_list' %}">Clear</a>
+        </div>
+        </div>
+    </form>
+    {% if orders %}
+        <div class="table-responsive card">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Order</th><th>Customer</th><th>Table</th><th>Status</th><th>Items</th><th>Total</th><th>Created</th></tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td><a href="{% url 'order_detail' order.pk %}">#{{ order.pk }}</a></td>
+                        <td>{{ order.customer_name|default:"Walk-in" }}</td>
+                        <td>{{ order.table|default:"Takeaway" }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td>{{ order.items.count }}</td>
+                        <td>{{ order.total|floatformat:2 }}</td>
+                        <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No orders found.</div>
+    {% endif %}
+{% endblock %}
